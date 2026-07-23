@@ -1,0 +1,261 @@
+{
+  "_schema_version": "1.0",
+  "intents": [
+    {
+      "tag": "greeting",
+      "description": "Customer says hello or initiates the conversation.",
+      "patterns": [
+        "Hello",
+        "Hi there",
+        "Hey",
+        "Good morning",
+        "Good afternoon",
+        "Good evening",
+        "Hi NovaCart assistant",
+        "Hello there, can you help me?",
+        "Hey assistant",
+        "Greetings!",
+        "Hi, I have a question",
+        "Howdy",
+        "Yo, is anyone here?",
+        "Hi bot",
+        "Hello support team",
+        "Hi, are you an AI?",
+        "Hello NovaCart",
+        "Hey there, hope you are well",
+        "Hi! Need some help",
+        "Hello!",
+        "Hi",
+        "Good day",
+        "Hey there assistant",
+        "Hiya"
+      ],
+      "responses": [
+        "Hello! Welcome to NovaCart Customer Support. I am your AI assistant, ready to help with orders, shipping, returns, store policies, or opening a support ticket. How can I assist you today?",
+        "Hi there! Welcome to SupportSphere AI for NovaCart. I can check order statuses, explain return & refund rules, or connect you with human support. What can I do for you?"
+      ],
+      "workflow": null
+    },
+    {
+      "tag": "general_assistance",
+      "description": "Customer asks what the chatbot can do or requests general guidance.",
+      "patterns": [
+        "What can you do?",
+        "How can you help me?",
+        "What are your capabilities?",
+        "Help me please",
+        "I need help",
+        "What features do you have?",
+        "Show me what you can do",
+        "Can you help me with my shopping?",
+        "Tell me what questions I can ask",
+        "What topics do you know?",
+        "I am confused, what is this bot for?",
+        "Give me a list of options",
+        "What services do you provide?",
+        "How does this assistant work?",
+        "Can you assist me?",
+        "I need some guidance",
+        "What can I ask you?",
+        "Show menu",
+        "Menu options",
+        "Help options"
+      ],
+      "responses": [
+        "I can help you with:\n\u2022 Tracking demonstration orders (e.g., NC1001)\n\u2022 Return and refund policies\n\u2022 Shipping rates and delivery timeframes\n\u2022 Order cancellation requests\n\u2022 Payment methods and account troubleshooting\n\u2022 Store hours and submitting support tickets to our local queue.\n\nWhat would you like to know?"
+      ],
+      "workflow": null
+    },
+    {
+      "tag": "order_tracking",
+      "description": "Customer asks to track an order or check order status.",
+      "patterns": [
+        "Where is my order?",
+        "Track my order",
+        "Can you check my order status?",
+        "Where is my package?",
+        "I want to track a package",
+        "Check order progress",
+        "Has my order shipped yet?",
+        "Where is package NC1001?",
+        "Status of my purchase",
+        "Can I track delivery?",
+        "Order tracking please",
+        "I have an order number, where is it?",
+        "Where is my stuff?",
+        "Track delivery status",
+        "Did my package leave the warehouse?",
+        "I want to know where my items are",
+        "Check shipment status",
+        "Find my order",
+        "Locate my package",
+        "Is my order on the way?",
+        "Can you look up an order?",
+        "Lookup order status",
+        "Check tracking number",
+        "Where is my shipment?",
+        "I bought something and want to track it"
+      ],
+      "responses": [
+        "I can look up demonstration orders for you! Please provide your order ID (for example, NC1001, NC1002, or NC1003)."
+      ],
+      "workflow": "order_tracking"
+    },
+    {
+      "tag": "shipping_delivery_times",
+      "description": "Customer asks how long delivery takes or shipping timeframes.",
+      "patterns": [
+        "How long does delivery take?",
+        "When will my package arrive?",
+        "What are your delivery times?",
+        "How fast is shipping?",
+        "How many days for standard shipping?",
+        "How long is express delivery?",
+        "Do you offer next day delivery?",
+        "When can I expect my items to arrive?",
+        "What is the estimated delivery timeframe?",
+        "Shipping time estimate",
+        "How quick do you ship?",
+        "Does shipping take a week?",
+        "Delivery timeframe details",
+        "How many business days to get my package?",
+        "When do items get delivered?",
+        "How long until my order arrives?",
+        "What is your standard transit time?",
+        "Do you deliver on weekends?",
+        "How fast does NovaCart ship?",
+        "Turnaround time for delivery"
+      ],
+      "responses": [
+        "NovaCart offers two main delivery tiers:\n\u2022 Standard Shipping: 3 to 5 business days.\n\u2022 Express Shipping: 1 to 2 business days.\n\nOrders placed on weekends or holidays are processed on the next business day."
+      ],
+      "workflow": null
+    },
+    {
+      "tag": "shipping_charges",
+      "description": "Customer asks about shipping costs, fees, or free shipping rules.",
+      "patterns": [
+        "How much is shipping?",
+        "What are the shipping charges?",
+        "Do you have free shipping?",
+        "What is the cost of delivery?",
+        "Is delivery free?",
+        "Shipping fees breakdown",
+        "How much do you charge for express delivery?",
+        "How much to ship to my house?",
+        "What does standard shipping cost?",
+        "Is there a free shipping minimum?",
+        "Delivery cost",
+        "How much is postage?",
+        "Can I get free delivery on my order?",
+        "What are delivery fees for NovaCart?",
+        "Express shipping price",
+        "How much extra for 2-day shipping?",
+        "Do orders over $50 get free shipping?",
+        "Are there hidden shipping charges?",
+        "Cost of international delivery",
+        "Tell me about delivery rates"
+      ],
+      "responses": [
+        "Here are NovaCart's shipping rates:\n\u2022 Standard Shipping: $4.99 (FREE on orders over $50.00!)\n\u2022 Express Shipping: $12.99\n\u2022 International Shipping: $19.99 flat rate (7\u201314 business days).\n\nDiscounts on shipping are automatically applied at checkout."
+      ],
+      "workflow": null
+    },
+    {
+      "tag": "return_policy",
+      "description": "Customer inquires about returning items or the return rules.",
+      "patterns": [
+        "What is your return policy?",
+        "How do I return an item?",
+        "Can I return my purchase?",
+        "I want to make a return",
+        "Return window length",
+        "What are the rules for returns?",
+        "How many days do I have to return an item?",
+        "Can I return opened products?",
+        "Do you accept returns?",
+        "I bought the wrong item, can I send it back?",
+        "Where do I send returns?",
+        "Return eligibility criteria",
+        "Is return shipping free?",
+        "I need to return my order",
+        "Can I send an item back for a refund?",
+        "What is your return process?",
+        "Do I need the original packaging to return?",
+        "Start a return",
+        "Initiate a return request",
+        "Can I return items within 30 days?",
+        "How do returns work here?",
+        "I want to send something back"
+      ],
+      "responses": [
+        "NovaCart allows returns within 30 days of delivery. Items must be unused, in original packaging, with all tags attached.\n\nWould you like to initiate a return for a demonstration order right now? If so, tell me your Order ID (e.g. NC1003)."
+      ],
+      "workflow": "return_request"
+    },
+    {
+      "tag": "refund_policy",
+      "description": "Customer asks about refunds, how long refunds take, or payout methods.",
+      "patterns": [
+        "What is your refund policy?",
+        "When will I get my refund?",
+        "How long does a refund take?",
+        "How do refunds work?",
+        "Will I get my money back?",
+        "Where will the refund be credited?",
+        "Can I get store credit instead of a refund?",
+        "I returned an item, where is my money?",
+        "How many days for refund processing?",
+        "Is my money refunded to my credit card?",
+        "Refund timeline details",
+        "Do you issue cash refunds?",
+        "Has my refund been approved?",
+        "What is the status of my refund?",
+        "Do you charge a restocking fee on refunds?",
+        "When does the bank reflect the refund?",
+        "How will my refund be paid?",
+        "Refund processing time",
+        "Tell me about your refund guarantee",
+        "Can I get a full refund?",
+        "How long until my refund appears in my bank?",
+        "When will I see the refund in my bank account?",
+        "How many days until the refund hits my credit card?",
+        "Refund timeframe to original payment method"
+      ],
+      "responses": [
+        "Refunds are processed within 5 to 7 business days once your returned item is received and inspected at our fulfillment center. The amount is credited back to your original payment method, or issued as NovaCart store credit upon request."
+      ],
+      "workflow": null
+    },
+    {
+      "tag": "order_cancellation",
+      "description": "Customer wants to cancel an order.",
+      "patterns": [
+        "I want to cancel my order",
+        "Can I cancel my purchase?",
+        "Cancel order please",
+        "How do I cancel an order?",
+        "I made a mistake, please cancel my order",
+        "Stop my order from shipping",
+        "Cancel order NC1001",
+        "Can I void an order?",
+        "I need to cancel an item I bought",
+        "Please cancel my shipment",
+        "Can I cancel if it has not shipped yet?",
+        "How can I cancel my order before it arrives?",
+        "Order cancellation process",
+        "Is it too late to cancel?",
+        "I want to cancel my recent purchase",
+        "Abort my order",
+        "Cancel my transaction",
+        "Please cancel my order right away",
+        "Drop my order",
+        "I changed my mind, cancel order"
+      ],
+      "responses": [
+        "Orders can be cancelled if they are still in 'Processing' status before warehouse packing. Please provide your demonstration order ID (e.g. NC1001), and I will check eligibility for you."
+      ],
+      "workflow": "cancellation_request"
+    }
+  ]
+}

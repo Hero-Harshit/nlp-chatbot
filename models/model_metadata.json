@@ -1,0 +1,31 @@
+{
+  "dataset_hash": "03c532b2683198169551e3c7c4f3b5b17019dba24b92fb79a65881542ea3c897",
+  "trained_at": "2026-10-09T05:31:49.053298+00:00",
+  "num_samples": 335,
+  "num_classes": 16,
+  "classes": [
+    "account_login",
+    "business_hours",
+    "contact_human",
+    "general_assistance",
+    "goodbye",
+    "greeting",
+    "order_cancellation",
+    "order_tracking",
+    "payment_methods",
+    "product_information",
+    "refund_policy",
+    "return_policy",
+    "shipping_charges",
+    "shipping_delivery_times",
+    "thank_you",
+    "unsupported_out_of_scope"
+  ],
+  "confidence_threshold": 0.45,
+  "c_param": 8.0,
+  "ngram_range": [
+    1,
+    2
+  ],
+  "library_version": "scikit-learn"
+}

@@ -62,7 +62,7 @@
         "Help options"
       ],
       "responses": [
-        "I can help you with:\n\u2022 Tracking demonstration orders (e.g., NC1001)\n\u2022 Return and refund policies\n\u2022 Shipping rates and delivery timeframes\n\u2022 Order cancellation requests\n\u2022 Payment methods and account troubleshooting\n\u2022 Store hours and submitting support tickets to our local queue.\n\nWhat would you like to know?"
+        "I can help you with:\n• Tracking demonstration orders (e.g., NC1001)\n• Return and refund policies\n• Shipping rates and delivery timeframes\n• Order cancellation requests\n• Payment methods and account troubleshooting\n• Store hours and submitting support tickets to our local queue.\n\nWhat would you like to know?"
       ],
       "workflow": null
     },
@@ -127,7 +127,7 @@
         "Turnaround time for delivery"
       ],
       "responses": [
-        "NovaCart offers two main delivery tiers:\n\u2022 Standard Shipping: 3 to 5 business days.\n\u2022 Express Shipping: 1 to 2 business days.\n\nOrders placed on weekends or holidays are processed on the next business day."
+        "NovaCart offers two main delivery tiers:\n• Standard Shipping: 3 to 5 business days.\n• Express Shipping: 1 to 2 business days.\n\nOrders placed on weekends or holidays are processed on the next business day."
       ],
       "workflow": null
     },
@@ -157,7 +157,7 @@
         "Tell me about delivery rates"
       ],
       "responses": [
-        "Here are NovaCart's shipping rates:\n\u2022 Standard Shipping: $4.99 (FREE on orders over $50.00!)\n\u2022 Express Shipping: $12.99\n\u2022 International Shipping: $19.99 flat rate (7\u201314 business days).\n\nDiscounts on shipping are automatically applied at checkout."
+        "Here are NovaCart's shipping rates:\n• Standard Shipping: $4.99 (FREE on orders over $50.00!)\n• Express Shipping: $12.99\n• International Shipping: $19.99 flat rate (7–14 business days).\n\nDiscounts on shipping are automatically applied at checkout."
       ],
       "workflow": null
     },
@@ -256,6 +256,248 @@
         "Orders can be cancelled if they are still in 'Processing' status before warehouse packing. Please provide your demonstration order ID (e.g. NC1001), and I will check eligibility for you."
       ],
       "workflow": "cancellation_request"
+    },
+    {
+      "tag": "payment_methods",
+      "description": "Customer asks about supported payment methods and payment security.",
+      "patterns": [
+        "What payment methods are accepted?",
+        "What payment options do you take?",
+        "Can I pay with PayPal?",
+        "Do you accept Apple Pay?",
+        "Can I use Google Pay?",
+        "Do you accept credit cards?",
+        "Is Visa accepted?",
+        "Can I pay with American Express?",
+        "Do you accept cash on delivery?",
+        "What cards can I use?",
+        "Is payment secure on NovaCart?",
+        "Do you accept crypto or Bitcoin?",
+        "Can I pay in installments?",
+        "Payment choices available",
+        "Can I use a debit card?",
+        "Accepted payment types",
+        "How can I pay for my order?",
+        "What billing options do you support?",
+        "Do you take Discover card?",
+        "Payment security details"
+      ],
+      "responses": [
+        "NovaCart accepts major payment options including Visa, MasterCard, American Express, Discover, PayPal, Apple Pay, and Google Pay.\n\nAll demo transactions simulate 256-bit SSL encryption. We do not accept cryptocurrency or cash on delivery."
+      ],
+      "workflow": null
+    },
+    {
+      "tag": "product_information",
+      "description": "Customer asks about products, warranties, authenticity, or stock.",
+      "patterns": [
+        "Do you have a warranty on products?",
+        "Are your products authentic?",
+        "Tell me about your product quality",
+        "Are items original brand new?",
+        "Do you sell refurbished items?",
+        "How do I know if an item is in stock?",
+        "Where are your products manufactured?",
+        "Can I get product specifications?",
+        "Is there a manufacturer warranty?",
+        "Are your electronics covered by warranty?",
+        "How do I check item availability?",
+        "Tell me about the products you carry",
+        "What brands does NovaCart sell?",
+        "Product warranty information",
+        "Do you sell fake goods?",
+        "Are products covered if they break?",
+        "Tell me about item guarantees",
+        "Do you have size guides?",
+        "How do I find product details?",
+        "Can you recommend a product?"
+      ],
+      "responses": [
+        "All NovaCart demonstration electronics and lifestyle products come with a 1-year limited manufacturer warranty covering hardware defects. All items sold are guaranteed 100% authentic and brand new."
+      ],
+      "workflow": null
+    },
+    {
+      "tag": "account_login",
+      "description": "Customer asks about login problems, password reset, or account settings.",
+      "patterns": [
+        "I cannot log into my account",
+        "How do I reset my password?",
+        "Forgot my password",
+        "Account login issues",
+        "Cannot access my account",
+        "How do I change my email address?",
+        "I am locked out of my NovaCart account",
+        "Password reset link not working",
+        "How do I create a new account?",
+        "Where is the login page?",
+        "Can I checkout as a guest without an account?",
+        "Help with my profile settings",
+        "How do I delete my account?",
+        "Update my shipping address in my profile",
+        "My password is not accepted",
+        "Account recovery help",
+        "Change my login credentials",
+        "Unable to sign in",
+        "Trouble signing into NovaCart",
+        "Forgot my username"
+      ],
+      "responses": [
+        "To reset your password, visit the login page and click 'Forgot Password'. You can also checkout as a guest without creating an account. If you remain locked out of your demonstration account, submit a support ticket and our team can assist."
+      ],
+      "workflow": null
+    },
+    {
+      "tag": "contact_human",
+      "description": "Customer requests to speak with a human support agent or representative.",
+      "patterns": [
+        "I need to contact customer support",
+        "Can I speak with a human?",
+        "Connect me to a real agent",
+        "I want to talk to a person",
+        "Talk to a representative",
+        "Give me customer service phone number",
+        "How do I email support?",
+        "Transfer me to a live agent",
+        "Is there a human available?",
+        "I need human assistance",
+        "Speak to support rep",
+        "I don't want to talk to a bot",
+        "Connect me to support staff",
+        "Can I speak with a manager?",
+        "Open a support ticket with a human",
+        "Escalate to human support",
+        "How can I reach someone directly?",
+        "Customer service contact details",
+        "Customer care hotline",
+        "Let me speak to an operator"
+      ],
+      "responses": [
+        "I can help you submit a support ticket directly to our local support queue! You can also reach our demo team at support@novacart-demo.local during business hours. Would you like to submit a ticket now?"
+      ],
+      "workflow": "human_escalation"
+    },
+    {
+      "tag": "business_hours",
+      "description": "Customer asks about operating hours or when customer service is open.",
+      "patterns": [
+        "What are your business hours?",
+        "When is customer support open?",
+        "What time do you close?",
+        "Are you open on weekends?",
+        "What are your working hours?",
+        "When can I call support?",
+        "Are you open right now?",
+        "What days do you operate?",
+        "Hours of operation",
+        "What are your customer service hours?",
+        "Is support available on Sunday?",
+        "Store hours information",
+        "When does support staff arrive?",
+        "Operating schedule",
+        "Are you open on Saturday?",
+        "What time do you open in the morning?",
+        "Support schedule",
+        "When is the help desk online?",
+        "Customer support office hours",
+        "Do you work 24/7?"
+      ],
+      "responses": [
+        "Our customer support hours (EST) are:\n• Monday – Friday: 9:00 AM – 6:00 PM EST\n• Saturday: 10:00 AM – 4:00 PM EST\n• Sunday: Closed\n\nWhile our live staff is off-duty, I am available 24/7 to answer questions and take tickets!"
+      ],
+      "workflow": null
+    },
+    {
+      "tag": "thank_you",
+      "description": "Customer expresses gratitude or thanks the bot.",
+      "patterns": [
+        "Thank you",
+        "Thanks a lot",
+        "Thank you so much",
+        "Thanks for your help",
+        "Appreciate it!",
+        "Thanks!",
+        "Thank you assistant",
+        "That was very helpful, thank you",
+        "Awesome, thanks",
+        "Great, thank you",
+        "Many thanks",
+        "Much appreciated",
+        "Thanks buddy",
+        "Thank you for the quick reply",
+        "Thank you kindly",
+        "You have been very helpful",
+        "Cool, thanks",
+        "Cheers, thank you!",
+        "Thank you NovaCart",
+        "Thanks for answering my questions"
+      ],
+      "responses": [
+        "You're very welcome! If you have any other questions about NovaCart orders, shipping, or policies, feel free to ask anytime.",
+        "Glad I could help! Let me know if there's anything else you need assistance with."
+      ],
+      "workflow": null
+    },
+    {
+      "tag": "goodbye",
+      "description": "Customer ends the conversation or says goodbye.",
+      "patterns": [
+        "Goodbye",
+        "Bye",
+        "See you later",
+        "Have a good day",
+        "Have a nice day",
+        "Bye bye",
+        "Catch you later",
+        "Talk to you soon",
+        "Good night",
+        "I am leaving now",
+        "That's all for now, bye",
+        "See ya",
+        "Farewell",
+        "Take care",
+        "Ending conversation, bye",
+        "Bye for now",
+        "I'm done, goodbye",
+        "Have a great weekend",
+        "Peace out",
+        "Signing off"
+      ],
+      "responses": [
+        "Goodbye! Thank you for visiting NovaCart. Have a wonderful day, and come back whenever you need help!",
+        "Take care! Don't hesitate to reach back out if you need anything else from NovaCart."
+      ],
+      "workflow": null
+    },
+    {
+      "tag": "unsupported_out_of_scope",
+      "description": "Queries that are out of scope, irrelevant, political, nonsensical, or beyond demo capabilities.",
+      "patterns": [
+        "What is the meaning of life?",
+        "Can you write a poem about dragons?",
+        "Who is the president of France?",
+        "What is the stock price of Apple?",
+        "Tell me a bedtime story",
+        "Can you fix my car engine?",
+        "What is the weather in Tokyo?",
+        "Write some python code for quantum physics",
+        "Solve this math equation for me",
+        "Can you book a hotel room for me?",
+        "What is your political opinion?",
+        "Can you sing a song?",
+        "Who won the soccer match yesterday?",
+        "Do you believe in aliens?",
+        "How do I bake a chocolate cake?",
+        "What movie should I watch tonight?",
+        "Can you translate this into Latin?",
+        "Diagnose my medical symptoms",
+        "Give me legal advice on contracts",
+        "What is the capital of Australia?"
+      ],
+      "responses": [
+        "I'm designed specifically to assist with NovaCart e-commerce inquiries such as order tracking, shipping rates, returns, cancellations, and support tickets. I cannot help with general trivia or out-of-scope topics. Would you like help with a store inquiry?"
+      ],
+      "workflow": null
     }
   ]
 }

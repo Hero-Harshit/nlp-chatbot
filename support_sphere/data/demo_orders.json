@@ -1,0 +1,83 @@
+{
+  "_notice": "DEMONSTRATION DATA ONLY. Fictional orders for portfolio evaluation. Not connected to real customers or carriers.",
+  "orders": [
+    {
+      "order_id": "NC1001",
+      "customer_name": "Alex Mercer",
+      "status": "Processing",
+      "order_date": "2026-10-08",
+      "estimated_delivery": "2026-10-12",
+      "items": [
+        {"name": "NovaSound Wireless Earbuds", "qty": 1, "price": 49.99}
+      ],
+      "total": 49.99,
+      "shipping_carrier": "SwiftPost (Demo)",
+      "tracking_number": "TRK-DEMO-99101",
+      "can_cancel": true,
+      "can_return": false
+    },
+    {
+      "order_id": "NC1002",
+      "customer_name": "Jordan Lee",
+      "status": "Shipped",
+      "order_date": "2026-10-06",
+      "estimated_delivery": "2026-10-10",
+      "items": [
+        {"name": "NovaFit Smart Fitness Tracker", "qty": 1, "price": 79.50},
+        {"name": "Replacement Sport Band", "qty": 1, "price": 14.99}
+      ],
+      "total": 94.49,
+      "shipping_carrier": "ApexExpress (Demo)",
+      "tracking_number": "TRK-DEMO-88202",
+      "can_cancel": false,
+      "can_return": false
+    },
+    {
+      "order_id": "NC1003",
+      "customer_name": "Samira Patel",
+      "status": "Delivered",
+      "order_date": "2026-10-01",
+      "delivery_date": "2026-10-05",
+      "estimated_delivery": "2026-10-05",
+      "items": [
+        {"name": "ErgoGrip Mechanical Keyboard", "qty": 1, "price": 119.00}
+      ],
+      "total": 119.00,
+      "shipping_carrier": "SwiftPost (Demo)",
+      "tracking_number": "TRK-DEMO-77303",
+      "can_cancel": false,
+      "can_return": true
+    },
+    {
+      "order_id": "NC1004",
+      "customer_name": "Taylor Hayes",
+      "status": "Cancelled",
+      "order_date": "2026-09-28",
+      "estimated_delivery": null,
+      "items": [
+        {"name": "UltraComfort Memory Foam Pillow", "qty": 2, "price": 35.00}
+      ],
+      "total": 70.00,
+      "shipping_carrier": null,
+      "tracking_number": null,
+      "can_cancel": false,
+      "can_return": false
+    },
+    {
+      "order_id": "NC1005",
+      "customer_name": "Morgan Rivera",
+      "status": "Delivered",
+      "order_date": "2026-08-10",
+      "delivery_date": "2026-08-15",
+      "estimated_delivery": "2026-08-15",
+      "items": [
+        {"name": "AuraGlow RGB Desk Lamp", "qty": 1, "price": 45.00}
+      ],
+      "total": 45.00,
+      "shipping_carrier": "ApexExpress (Demo)",
+      "tracking_number": "TRK-DEMO-66404",
+      "can_cancel": false,
+      "can_return": false
+    }
+  ]
+}

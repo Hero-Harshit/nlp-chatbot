@@ -1,0 +1,43 @@
+{
+  "store_name": "NovaCart",
+  "disclaimer": "This is a demonstration e-commerce store for SupportSphere AI portfolio evaluation. All data, orders, and tickets are strictly fictional.",
+  "shipping": {
+    "standard_delivery_days": "3 to 5 business days",
+    "express_delivery_days": "1 to 2 business days",
+    "standard_shipping_fee": "$4.99 (Free on orders over $50)",
+    "express_shipping_fee": "$12.99",
+    "international_shipping": "Available to select countries, typically 7 to 14 business days ($19.99 flat rate)."
+  },
+  "returns": {
+    "window_days": 30,
+    "eligibility": "Items must be unused, in original packaging, and with tags attached. Proof of purchase is required.",
+    "exceptions": "Final sale items, perishable goods, and personal hygiene items cannot be returned.",
+    "return_shipping_cost": "Return shipping is free for store credit or exchanges; a $5.99 deduction applies if opting for refund to original payment method."
+  },
+  "refunds": {
+    "processing_time": "5 to 7 business days after inspection at our fulfillment facility.",
+    "method": "Refunds are credited back to the original method of payment or provided as NovaCart store credit upon request."
+  },
+  "cancellations": {
+    "allowed_window": "Orders can only be cancelled while in 'Processing' status before warehouse packing begins.",
+    "post_shipment": "Once an order has shipped or been delivered, it cannot be cancelled directly. You can initiate a return after delivery."
+  },
+  "payments": {
+    "accepted_methods": [
+      "Visa",
+      "MasterCard",
+      "American Express",
+      "Discover",
+      "PayPal",
+      "Apple Pay",
+      "Google Pay"
+    ],
+    "security": "All demonstration transactions simulate 256-bit SSL encrypted tokenization. No real card details are accepted."
+  },
+  "support": {
+    "business_hours": "Monday through Friday: 9:00 AM – 6:00 PM EST. Saturday: 10:00 AM – 4:00 PM EST. Sunday: Closed.",
+    "response_time": "Tickets submitted during business hours are reviewed within 4 to 6 hours.",
+    "demo_email": "support@novacart-demo.local",
+    "demo_phone": "+1 (800) 555-NOVA (Demo only)"
+  }
+}

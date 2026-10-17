@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SupportSphere AI — NovaCart Customer Service</title>
+  <meta name="description" content="SupportSphere AI: Intelligent e-commerce customer support chatbot powered by genuine NLP intent classification and deterministic multi-turn workflows.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <!-- Demonstration & Privacy Disclaimer Banner -->
+  <aside class="demo-banner" role="complementary" aria-label="Demonstration Notice">
+    <div class="demo-banner-content">
+      <span class="demo-badge">PORTFOLIO DEMO</span>
+      <p>
+        <strong>NovaCart Demonstration Store:</strong> All orders, tickets, and customer accounts are fictional.
+        Submissions are stored in local SQLite only and do not contact real personnel or external systems.
+      </p>
+    </div>
+  </aside>
+
+  <div class="app-layout">
+    <!-- Main Chat Container -->
+    <main class="chat-container" role="main">
+      <!-- Chat Header -->
+      <header class="chat-header">
+        <div class="brand-info">
+          <div class="brand-avatar" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a8 8 0 0 0-8 8c0 3.37 2.1 6.25 5.09 7.37L9 22l4.91-4.09A8.003 8.003 0 0 0 12 2z"></path>
+              <circle cx="12" cy="9" r="1.5"></circle>
+              <path d="M8.5 13a4.5 4.5 0 0 0 7 0"></path>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">SupportSphere AI</h1>
+            <p class="brand-subtitle">NovaCart Support Assistant &bull; <span class="status-indicator"></span> Online (NLP Active)</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="viewDemoDataBtn" class="btn btn-secondary btn-sm" aria-label="View demo orders reference" title="View sample order IDs to test">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            Demo Orders
+          </button>
+          <button id="openTicketBtn" class="btn btn-secondary btn-sm" aria-label="Open support ticket form">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Submit Ticket
+          </button>
+          <button id="resetChatBtn" class="btn btn-secondary btn-sm" aria-label="Start new conversation" title="Clear history and start fresh">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>
+            New Chat
+          </button>
+        </div>
+      </header>
+
+      <!-- Chat Messages Scroll Area -->
+      <section id="chatMessages" class="chat-messages" aria-live="polite" aria-label="Conversation History">
+        <!-- Initial Welcome Message -->
+        <article class="message-row assistant">
+          <div class="message-avatar" aria-hidden="true">AI</div>
+          <div class="message-content">
+            <header class="message-meta">
+              <span class="sender-name">NovaCart Assistant</span>
+              <time class="message-time" id="initialTime">Just now</time>
+            </header>
+            <div class="message-body">
+              <p>Hello! Welcome to <strong>NovaCart Customer Support</strong>. I am powered by SupportSphere AI's NLP intent classification and deterministic workflow engine.</p>
+              <p>I can help you with:</p>
+              <ul>
+                <li>Tracking demonstration orders (try <code>NC1001</code>, <code>NC1002</code>, or <code>NC1003</code>)</li>
+                <li>Explaining shipping rates, delivery timeframes, and accepted payments</li>
+                <li>Processing return and cancellation requests</li>
+                <li>Submitting local support tickets for human review</li>
+              </ul>
+              <p>Select a question below or type your message to get started!</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Suggested Quick Replies Area -->
+      <section class="suggestions-section" aria-label="Suggested Questions">
+        <span class="suggestions-label">Suggested topics:</span>
+        <div id="suggestionsContainer" class="suggestions-chips">
+          {% for question in starter_questions %}
+          <button type="button" class="chip-btn" data-text="{{ question }}">{{ question }}</button>
+          {% endfor %}
+        </div>
+      </section>
+
+      <!-- Typing Indicator -->
+      <div id="typingIndicator" class="typing-indicator" aria-hidden="true" style="display: none;">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="typing-text">Assistant is processing...</span>
+      </div>
+
+      <!-- Input Form -->
+      <form id="chatForm" class="chat-input-bar" autocomplete="off">
+        <label for="messageInput" class="sr-only">Type your message to customer support</label>
+        <div class="input-wrapper">
+          <input
+            type="text"
+            id="messageInput"
+            name="message"
+            placeholder="Type your message... (e.g. Where is my order NC1001?)"
+            maxlength="1000"
+            required
+            aria-required="true"
+          >
+          <span id="charCounter" class="char-counter" aria-live="off">0/1000</span>
+        </div>
+        <button type="submit" id="sendBtn" class="btn btn-primary" aria-label="Send message">
+          <span>Send</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </form>
+    </main>
+  </div>
+
+  <!-- Demo Orders Quick Reference Modal -->
+  <dialog id="demoOrdersModal" class="modal-dialog" aria-labelledby="demoOrdersModalTitle">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2 id="demoOrdersModalTitle">Demonstration Orders Reference</h2>
+        <button type="button" id="closeDemoModalBtn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </header>
+      <div class="modal-body">
+        <p class="modal-hint">Click on any order ID below to quickly ask the assistant about it:</p>
+        <div class="demo-orders-list">
+          <div class="demo-order-card" data-order="NC1001">
+            <div class="order-id-badge">NC1001</div>
+            <div class="order-details">
+              <strong>Alex Mercer</strong> &bull; <span class="badge badge-processing">Processing</span>
+              <p>NovaSound Wireless Earbuds ($49.99) &bull; Eligible for Cancellation</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm use-order-btn" data-query="Where is order NC1001?">Track</button>
+          </div>
+
+          <div class="demo-order-card" data-order="NC1002">
+            <div class="order-id-badge">NC1002</div>
+            <div class="order-details">
+              <strong>Jordan Lee</strong> &bull; <span class="badge badge-shipped">Shipped</span>
+              <p>NovaFit Smart Fitness Tracker ($94.49) &bull; In Transit via ApexExpress</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm use-order-btn" data-query="Where is order NC1002?">Track</button>
+          </div>
+
+          <div class="demo-order-card" data-order="NC1003">
+            <div class="order-id-badge">NC1003</div>
+            <div class="order-details">
+              <strong>Samira Patel</strong> &bull; <span class="badge badge-delivered">Delivered</span>
+              <p>ErgoGrip Mechanical Keyboard ($119.00) &bull; Eligible for Return (within 30 days)</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm use-order-btn" data-query="I want to return order NC1003">Return</button>
+          </div>
+
+          <div class="demo-order-card" data-order="NC1004">
+            <div class="order-id-badge">NC1004</div>
+            <div class="order-details">
+              <strong>Taylor Hayes</strong> &bull; <span class="badge badge-cancelled">Cancelled</span>
+              <p>Memory Foam Pillow ($70.00) &bull; Order was previously cancelled</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm use-order-btn" data-query="Track order NC1004">Track</button>
+          </div>
+
+          <div class="demo-order-card" data-order="NC1005">
+            <div class="order-id-badge">NC1005</div>
+            <div class="order-details">
+              <strong>Morgan Rivera</strong> &bull; <span class="badge badge-delivered">Delivered</span>
+              <p>RGB Desk Lamp ($45.00) &bull; Delivered >30 days ago (Expired return window)</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm use-order-btn" data-query="I want to return order NC1005">Return</button>
+          </div>
+        </div>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" id="closeDemoFooterBtn" class="btn btn-secondary">Close</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Support Ticket Submission Modal -->
+  <dialog id="ticketModal" class="modal-dialog" aria-labelledby="ticketModalTitle">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2 id="ticketModalTitle">Submit Support Ticket</h2>
+        <button type="button" id="closeTicketModalBtn" class="modal-close-btn" aria-label="Close ticket dialog">&times;</button>
+      </header>
+
+      <form id="ticketForm" class="modal-body" novalidate>
+        <div id="ticketAlert" class="alert-box" style="display: none;" role="alert"></div>
+
+        <div class="form-group">
+          <label for="ticketName">Full Name <span class="required">*</span></label>
+          <input type="text" id="ticketName" name="customer_name" required minlength="2" maxlength="100" placeholder="e.g. Jane Doe">
+          <span class="field-error" id="nameError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="ticketEmail">Email Address <span class="required">*</span></label>
+          <input type="email" id="ticketEmail" name="email" required maxlength="254" placeholder="e.g. jane@example.com">
+          <span class="field-error" id="emailError"></span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label for="ticketCategory">Issue Category <span class="required">*</span></label>
+            <select id="ticketCategory" name="category" required>
+              <option value="General Inquiry">General Inquiry</option>
+              <option value="Order Tracking">Order Tracking</option>
+              <option value="Return Request">Return Request</option>
+              <option value="Cancellation Request">Cancellation Request</option>
+              <option value="Technical Support">Technical Support</option>
+              <option value="Billing & Payment">Billing & Payment</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group flex-1">
+            <label for="ticketOrderRef">Order Reference (Optional)</label>
+            <input type="text" id="ticketOrderRef" name="order_reference" maxlength="30" placeholder="e.g. NC1001">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="ticketSubject">Subject <span class="required">*</span></label>
+          <input type="text" id="ticketSubject" name="subject" required minlength="3" maxlength="200" placeholder="Brief summary of your inquiry">
+          <span class="field-error" id="subjectError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="ticketMessage">Message Details <span class="required">*</span></label>
+          <textarea id="ticketMessage" name="message" rows="4" required minlength="5" maxlength="3000" placeholder="Describe your question or issue in detail..."></textarea>
+          <span class="field-error" id="messageError"></span>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label" for="ticketDisclaimerAck">
+            <input type="checkbox" id="ticketDisclaimerAck" name="demo_disclaimer_accepted" required>
+            <span>I acknowledge that this is a portfolio demonstration. Tickets are stored in local SQLite only and will not reach real customer service representatives.</span>
+          </label>
+          <span class="field-error" id="ackError"></span>
+        </div>
+
+        <footer class="modal-footer">
+          <button type="button" id="cancelTicketBtn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="submitTicketBtn" class="btn btn-primary">
+            <span>Submit Ticket</span>
+          </button>
+        </footer>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="/static/js/chat.js"></script>
+</body>
+</html>
